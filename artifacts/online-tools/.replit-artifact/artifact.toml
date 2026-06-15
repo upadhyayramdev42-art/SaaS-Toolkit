@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Online Tools"
+version = "1.0.0"
+id = "artifacts/online-tools"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22137
+
+[services.development]
+run = "pnpm --filter @workspace/online-tools run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/online-tools", "run", "build" ]
+publicDir = "artifacts/online-tools/out"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22137"
+BASE_PATH = "/"
